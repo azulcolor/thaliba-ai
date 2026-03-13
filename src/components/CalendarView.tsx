@@ -125,7 +125,7 @@ export default function CalendarView({ tasks, events, projectName, initialFilter
   );
 
   return (
-    <div className="h-full flex flex-col overflow-hidden bg-[#fdfdfd] dark:bg-[#1e1e1e]">
+    <div className="h-full flex flex-col bg-[#fdfdfd] dark:bg-[#1e1e1e]">
       {/* Header */}
       <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-[#333] bg-white dark:bg-[#252526] shrink-0 flex-wrap gap-3">
         <div className="flex items-center gap-3">

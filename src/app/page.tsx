@@ -309,7 +309,7 @@ export default function Home() {
     `flex items-center gap-2 px-4 py-1.5 rounded-md transition-all font-medium text-sm relative ${activeTab === tab ? 'bg-white dark:bg-[#2d2d2d] text-[var(--color-primary)] shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'}`;
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-white dark:bg-[#1e1e1e] relative">
+    <div className="flex h-[100dvh] w-full overflow-hidden bg-white dark:bg-[#1e1e1e] relative">
       {/* Mobile Sidebar Overlay */}
       {isSidebarOpen && (
         <div 
@@ -479,12 +479,12 @@ export default function Home() {
           </div>
 
           {/* Main Content */}
-          <div className="flex-1 overflow-hidden relative bg-[#fdfdfd] dark:bg-[#1e1e1e]">
+          <div className="flex-1 overflow-y-auto relative bg-[#fdfdfd] dark:bg-[#1e1e1e]">
             {!activeProject || projects.length === 0 ? (
               // Empty welcome state
-              <div className="h-full flex flex-col items-center justify-center p-10 text-center">
-                <div className="w-16 h-16 bg-[var(--color-primary)]/10 text-[var(--color-primary)] rounded-2xl flex items-center justify-center mb-6 shadow-sm">
-                  <Plus className="w-8 h-8" />
+              <div className="min-h-full flex flex-col items-center justify-center p-6 py-10 lg:p-10 text-center">
+                <div className="w-14 h-14 bg-[var(--color-primary)]/10 text-[var(--color-primary)] rounded-2xl flex items-center justify-center mb-5 shadow-sm shrink-0">
+                  <Plus className="w-7 h-7" />
                 </div>
                 <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2">
                   Bienvenido a Thaliba
@@ -492,16 +492,16 @@ export default function Home() {
                 <p className="text-gray-500 dark:text-gray-400 mb-8 max-w-md leading-relaxed">
                   Cuéntale a la IA sobre tu primer proyecto en el chat de la izquierda. La IA creará el proyecto y organizará toda la información automáticamente.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl w-full">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl w-full">
                   {[
                     { icon: '📋', label: 'Notas organizadas', desc: 'Credenciales, contactos, acuerdos' },
                     { icon: '🗂', label: 'Kanban automático', desc: 'Tareas categorizadas y priorizadas' },
                     { icon: '🗓', label: 'Calendario inteligente', desc: 'Eventos y fechas límite organizados' },
                   ].map(item => (
-                    <div key={item.label} className="flex flex-col items-center gap-2 p-5 bg-white dark:bg-[#252526] rounded-xl border border-gray-200 dark:border-[#333] shadow-sm">
-                      <span className="text-2xl">{item.icon}</span>
-                      <p className="font-semibold text-gray-800 dark:text-gray-200 text-sm">{item.label}</p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 text-center">{item.desc}</p>
+                    <div key={item.label} className="flex flex-col items-center gap-1.5 p-4 bg-white dark:bg-[#252526] rounded-xl border border-gray-200 dark:border-[#333] shadow-sm">
+                      <span className="text-xl">{item.icon}</span>
+                      <p className="font-semibold text-gray-800 dark:text-gray-200 text-xs">{item.label}</p>
+                      <p className="text-[10px] text-gray-500 dark:text-gray-400 text-center">{item.desc}</p>
                     </div>
                   ))}
                 </div>
